@@ -1,0 +1,5 @@
+*.log
+time.txt
+list.txt
+md_files.txt
+.env
