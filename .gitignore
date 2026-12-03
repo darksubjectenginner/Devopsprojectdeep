@@ -3,3 +3,6 @@ time.txt
 list.txt
 md_files.txt
 .env
+venv/
+__pycache__/
+*.pyc
