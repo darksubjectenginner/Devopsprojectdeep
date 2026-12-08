@@ -1,0 +1,30 @@
+services:
+  app:
+   build: ./app
+   ports:
+     - "8000:8000"
+   environment:
+     - DB_HOST=db
+     - DB_PORT=5432
+     - DB_NAME=devopsdb
+     - DB_USER=devops
+     - DB_PASSWORD=devops_secret
+   depends_on:
+     - db
+
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=devopsdb
+      - POSTGRES_USER=devops
+      - POSTGRES_PASSWORD=devops_secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+
+
+volumes:
+  pgdata:
