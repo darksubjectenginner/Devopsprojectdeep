@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app
+  labels:
+    app: devops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-app
+  template:
+    metadata:
+      labels:
+        app: devops-app
+    spec:
+      containers:
+      - name: app
+        image: devops-projectdeep-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DB_HOST
+          value: "devops-db"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_NAME
+          value: "devopsdb"
+        - name: DB_USER
+          value: "devops"
+        - name: DB_PASSWORD
+          value: "devops_secret"
